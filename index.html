@@ -2557,7 +2557,9 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-src]');if(
 
 /* ---------- Mods ---------- */
 const IMPORTED={};let DELASK=null;
-function svgThumb(id){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(BUILTIN[id].files['scenes/hero.svg'])}
+/* vignette d'un style : son image d'accueil (photo), sinon l'ancienne image vectorielle */
+function svgThumb(id){try{const md=builtin(id),h=md.m.scenes&&md.m.scenes.hero,u=h&&md.urls[clean(typeof h==='string'?h:h.image)];if(u)return u}catch(e){}
+  const sv=BUILTIN[id]&&BUILTIN[id].files&&BUILTIN[id].files['scenes/hero.svg'];return sv?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv):''}
 function renderMods(){
   $('#mod-name').textContent=MOD.m.name||MOD.m.id;
   $('#mod-desc').textContent=[MOD.m.author&&('Auteur : '+MOD.m.author),MOD.m.version&&('Version '+MOD.m.version)].filter(Boolean).join(' · ');
