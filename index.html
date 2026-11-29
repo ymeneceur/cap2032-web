@@ -755,11 +755,11 @@ details.sub[open]>summary{margin-bottom:8px}
       <p class="small muted">Illustrations des styles graphiques (personnages, scènes de la projection 2032 et vignettes des questions) créées avec ChatGPT (OpenAI), sous la direction des auteurs. Musiques de fond créées avec Suno. Données des candidats : 2027 et moi (Licence Ouverte 2.0). Projections démographiques : Insee.</p>
       <div class="trend">
         <details><summary>Mentions légales</summary>
-          <p><b>Éditeurs</b> : Nicolas Sayde et Yannick Meneceur, personnes physiques. Contact : [adresse e-mail de contact à compléter].</p>
-          <p><b>Directeur de la publication</b> : [nom à compléter].</p>
-          <p><b>Hébergement</b> : l'application fonctionne entièrement sur l'appareil. Aucun serveur ne reçoit de données. Distribution : [App Store / Google Play, à compléter].</p>
+          <p><b>Éditeurs</b> : Nicolas Sayde et Yannick Meneceur, personnes physiques. Contact : contact.ym<span>@</span>pm.me.</p>
+          <p><b>Directeur de la publication</b> : Yannick Meneceur.</p>
+          <p><b>Hébergement</b> : l'application fonctionne entièrement sur l'appareil. Aucun serveur ne reçoit de données. Distribution : App Store, Google Play et site web cap2032.app (hébergé par GitHub Pages, GitHub, Inc., San Francisco, États-Unis).</p>
           <p><b>Objet</b> : outil pédagogique et ludique, sans lien avec un parti, un candidat ou une campagne. Les résultats et la projection vers 2032 sont des fictions prospectives : ils ne prédisent rien et ne constituent pas une consigne de vote.</p>
-          <p><b>Propriété intellectuelle</b> : textes, code et illustrations © [année] les éditeurs, sauf mentions contraires. Les illustrations ont été générées avec ChatGPT (OpenAI) et les musiques avec Suno, selon les conditions d'utilisation de ces services. Les personnages sont fictifs : toute ressemblance avec des personnes réelles serait fortuite.</p>
+          <p><b>Propriété intellectuelle</b> : textes, code et illustrations © 2026 les éditeurs, sauf mentions contraires. Les illustrations ont été générées avec ChatGPT (OpenAI) et les musiques avec Suno, selon les conditions d'utilisation de ces services. Les personnages sont fictifs : toute ressemblance avec des personnes réelles serait fortuite.</p>
           <p><b>Données réutilisées</b> : positions et programmes des candidats d'après 2027 et moi (https://2027etmoi.fr), Licence Ouverte 2.0, date de mise à jour indiquée en bas de la page Candidats ; projections de population de l'Insee ; références complètes dans « Méthode, sources et comparateurs ».</p>
           <p><b>Responsabilité</b> : les positions des candidats sont reprises de sources publiques datées et peuvent évoluer. Signalez toute erreur à l'adresse de contact.</p>
         </details>
@@ -1461,7 +1461,7 @@ const VOICE=()=>typeof MOD!=='undefined'&&MOD&&MOD.m?MOD.m.voice||'':'';
 const young=()=>VOICE()==='jeune';                       /* FNF : court + vocabulaire de jeu */
 const simpleOn=()=>{try{return typeof store!=='undefined'&&store.get('cap2032.simple')==='1'}catch(e){return false}};
 const SHORT=()=>young()||simpleOn();                       /* textes courts : FNF ou réglage « Langage simple » */
-const VOUS=()=>!young()&&!!(typeof MOD!=='undefined'&&MOD&&MOD.m&&MOD.m.vous);   /* vouvoiement : Réaliste, Ligne claire */
+const VOUS=()=>!young()&&!!(typeof MOD!=='undefined'&&MOD&&MOD.m);   /* vouvoiement dans tous les styles sauf FNF (tutoiement) */
 const SENIOR=()=>!!(typeof MOD!=='undefined'&&MOD&&MOD.m&&MOD.m.senior);          /* Ligne claire : texte plus grand, moins d'anglicismes */
 const QT=q=>(SHORT()||VOICE()==='clair')&&q.qj?q.qj:q.q, WT=q=>SHORT()&&q.wj?q.wj:q.w;
 const VJ={
@@ -1607,7 +1607,7 @@ function toVous(t){let r=t;const B='(?<![\\p{L}\\p{N}\\-’\'])',E='(?![\\p{L}\\
   r=r.replace(R(B+'([Tt])e'+E),(m,T)=>T==='T'?'Vous':'vous');
   /* impératifs : en début de phrase, toute la liste ; ailleurs, seulement les formes propres à la 2e personne */
   r=r.replace(R('(^|[.!?…:;«(]\\s*)(\\p{L}[\\p{L}-]*)'),(m,pre,w)=>VV_IMP[w]?pre+VV_IMP[w]:m);
-  r=r.replace(R('(,\\s*|\\bet\\s+|\\bou\\s+|\\bpuis\\s+)(choisis|remplis|réponds|prends|reprends|fais|dis|lis|reviens|vois|mets|utilise|accepte(?= d[e\'’]))'+E),(m,pre,w)=>pre+(VV_IMP[w]||{choisis:'choisissez',remplis:'remplissez',réponds:'répondez',prends:'prenez',dis:'dites',lis:'lisez',reviens:'revenez',vois:'voyez',mets:'mettez',accepte:'acceptez',utilise:'utilisez',reprends:'reprenez'}[w]||w));
+  r=r.replace(R('(,\\s*|\\bet\\s+|\\bou\\s+|\\bpuis\\s+)(choisis|remplis|réponds|prends|reprends|fais|dis|lis|reviens|vois|mets|utilise|laisse|accepte(?= d[e\'’]))'+E),(m,pre,w)=>pre+(VV_IMP[w]||{choisis:'choisissez',remplis:'remplissez',réponds:'répondez',prends:'prenez',dis:'dites',lis:'lisez',reviens:'revenez',vois:'voyez',mets:'mettez',accepte:'acceptez',utilise:'utilisez',reprends:'reprenez',laisse:'laissez'}[w]||w));
   r=r.replace(R(B+'([Tt])u t[\'’]appelles'+E),(m,T)=>(T==='T'?'V':'v')+'ous vous appelez').replace(R(B+'([Vv])ous vous appelles'+E),(m,V)=>V+'ous vous appelez');
   r=r.replace(R('(,\\s*|\\bet\\s+|\\bou\\s+|\\bpuis\\s+)(touche|garde|glisse|regarde)(?= (?:le|la|les|l[\'’]|un|une|ton|ta|tes|votre|vos)\\s)'),(m,pre,w)=>pre+w+'z');
   r=r.replace(R(B+'([Rr])etires-en'+E),(m,R_)=>R_+'etirez-en');
