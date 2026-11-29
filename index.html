@@ -471,6 +471,8 @@ details.sub[open]>summary{margin-bottom:8px}
 .status.err{display:block;background:#fde2e2;color:#7a1010;border:1px solid #e0a0a0}
 .field{display:flex;gap:8px;flex-wrap:wrap}
 .field input[type=url]{flex:1;min-width:200px;padding:11px 16px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.mod-about{margin:0;line-height:1.45}
+.mod-about b{font-weight:650}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
 .sw{border-radius:var(--r-sm);overflow:hidden;font-size:.75rem;background:var(--glass-strong);border:1px solid var(--glass-border)}
 .sw div{height:42px}
@@ -967,7 +969,8 @@ details.sub[open]>summary{margin-bottom:8px}
       <span class="kicker">Style actif</span>
       <h2 id="mod-name"></h2>
       <p class="muted small" id="mod-desc"></p>
-      <div class="swatches" id="mod-sw"></div>
+      <p class="mod-about" id="mod-about"></p>
+      <p class="mod-about" id="mod-sound"></p>
     </div>
     <div class="card" style="display:grid;gap:12px">
       <h3>Styles intégrés</h3>
@@ -2556,6 +2559,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{const s=e.target.closest('[data-src]');if(s){go('sources');const el=document.getElementById('src-'+s.dataset.src);document.querySelectorAll('.src').forEach(z=>z.classList.remove('hl'));el.classList.add('hl');el.scrollIntoView({block:'center'})}});
 
 /* ---------- Mods ---------- */
+/* courte présentation de chaque style intégré et de sa musique */
+const STYLEINFO={
+ 'ligne-claire':{style:'La bande dessinée franco-belge : un trait noir régulier, des aplats de couleurs franches et des décors précis, en plein jour.',son:'Un petit jazz rétro, piano, contrebasse et balais, avec un air d’enquête aux cordes pincées et à la clarinette.'},
+ 'manga-ghibli':{style:'Un dessin animé japonais doux et cinématographique : décors peints, ciels lumineux, lumière chaude et couleurs pastel.',son:'Un orchestre léger, piano, cordes et flûte, nostalgique puis plus ample, comme un départ en voyage.'},
+ 'fnf':{style:'Un jeu de rythme : nuit violette, néons rose, cyan et jaune, personnages aux grosses têtes et contours épais.',son:'De l’électro-pop de jeu vidéo, synthés néon et rythmes 8-bit, entre groove détendu et énergie d’arène.'},
+ 'semi-realiste':{style:'Un rendu photographique de reportage, en lumière naturelle, avec des personnes entièrement inventées.',son:'Une musique de documentaire, piano discret et nappes de synthé, calme et réfléchie, avec un léger élan.'},
+ 'picasso':{style:'Une peinture d’inspiration cubiste : formes fragmentées, plans colorés juxtaposés et plusieurs points de vue à la fois.',son:'Une musique de chambre du début du XXe siècle, accordéon, clarinette et piano, joueuse et un peu anguleuse.'}};
+
 const IMPORTED={};let DELASK=null;
 /* vignette d'un style : son image d'accueil (photo), sinon l'ancienne image vectorielle */
 function svgThumb(id){try{const md=builtin(id),h=md.m.scenes&&md.m.scenes.hero,u=h&&md.urls[clean(typeof h==='string'?h:h.image)];if(u)return u}catch(e){}
@@ -2563,8 +2574,9 @@ function svgThumb(id){try{const md=builtin(id),h=md.m.scenes&&md.m.scenes.hero,u
 function renderMods(){
   $('#mod-name').textContent=MOD.m.name||MOD.m.id;
   $('#mod-desc').textContent=[MOD.m.author&&('Auteur : '+MOD.m.author),MOD.m.version&&('Version '+MOD.m.version)].filter(Boolean).join(' · ');
-  const c={...BASE.m.theme.colors,...(MOD.m.theme?.colors||{})};
-  $('#mod-sw').innerHTML=Object.entries(c).map(([k,v])=>`<div class="sw"><div style="background:${esc(v)}"></div><p><b>${esc(k)}</b><br>${esc(v)}</p></div>`).join('');
+  const inf=STYLEINFO[MOD.m.id]||{};
+  $('#mod-about').innerHTML=inf.style?'<b>Le style.</b> '+esc(inf.style):'';
+  $('#mod-sound').innerHTML=inf.son?'<b>L’ambiance sonore.</b> '+esc(inf.son):'';
   $('#mods-builtin').innerHTML=ORDER.map(id=>`<div class="mod" aria-current="${MOD.source==='builtin'&&MOD.m.id===id}"><img src="${svgThumb(id)}" alt=""><div><b>${esc(BUILTIN[id].name)}</b><button class="btn ghost" data-use="b:${id}">${MOD.source==='builtin'&&MOD.m.id===id?'Actif':'Activer'}</button></div></div>`).join('');
   if($('#mods-imported'))$('#mods-imported').innerHTML=Object.values(IMPORTED).map(md=>`<div class="mod" aria-current="${MOD===md}"><img src="${md.urls[clean(md.m.scenes?.hero)]||svgThumb('ligne-claire')}" alt=""><div><b>${esc(md.m.name||md.m.id)}</b><span class="small muted">Mod importé</span><div class="row"><button class="btn ghost" data-use="i:${esc(md.m.id)}">${MOD===md?'Actif':'Activer'}</button><button class="btn ghost danger" data-del="${esc(md.m.id)}" aria-label="Supprimer le mod ${esc(md.m.name||md.m.id)}">${DELASK===md.m.id?'Confirmer la suppression':'Supprimer'}</button></div></div></div>`).join('');
 }
