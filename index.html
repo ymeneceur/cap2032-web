@@ -2918,7 +2918,7 @@ const PTR=(()=>{const el=$('#ptr'),T=74;let y0=null,armed=false,busy=false,hideT
   return {done}})();
 
 /* ---------- Version de l'application (native : lue dans l'app ; web : fixée à la construction) ---------- */
-const APPVER=/*APPVER*/{"version":"1.0","build":13};
+const APPVER=/*APPVER*/{"version":"1.0","build":14};
 function appVer(){const a=window.CAP_APP||APPVER;return `Version ${a.version} (${a.build})`}
 try{$('#app-ver').textContent=appVer()}catch(e){}
 if(window.CAP_PLATFORM==='web')try{$('#app-ver').insertAdjacentHTML('afterend','<p class="small"><a href="confidentialite.html">Confidentialité</a> · <a href="mentions-legales.html">Mentions légales</a></p>')}catch(e){}
