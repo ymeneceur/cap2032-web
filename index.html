@@ -368,7 +368,8 @@ details.sub[open]>summary{margin-bottom:8px}
 .cmp-sum{font-weight:700}.cmp-row{border-top:1px solid var(--line);padding:10px 0 2px;display:grid;gap:6px}.cmp-row .q{font-size:.92rem;font-weight:700}
 .cmp-g{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cmp-c{border-radius:10px;padding:6px 8px;font-size:.8rem;line-height:1.3;background:color-mix(in srgb,var(--pc,#999) 18%,var(--card));border:1.5px solid color-mix(in srgb,var(--pc,#999) 60%,transparent)}
 .cmp-c.none{background:transparent;border:1.5px dashed var(--line);color:var(--muted);font-style:italic}.cmp-c b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;opacity:.8}.cmp-c a{font-size:.75rem}
-.cmp-me{font-size:.78rem;color:var(--muted)}.cmp-tag{display:inline-block;font-size:.7rem;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--line);margin-left:6px;vertical-align:1px}
+.cmp-me{font-size:.78rem;color:var(--muted)}.cmp-tag{display:inline-block;font-size:.7rem;font-weight:800;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,var(--card));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);margin-left:6px;vertical-align:1px}
+.cmp-tag.ok{background:color-mix(in srgb,#2e8b57 20%,var(--card));border-color:color-mix(in srgb,#2e8b57 60%,transparent)}.cmp-tag.ko{background:color-mix(in srgb,#c0392b 18%,var(--card));border-color:color-mix(in srgb,#c0392b 60%,transparent)}
 #ptr{position:fixed;left:50%;top:var(--ptr-top,64px);z-index:9;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;
   background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
   border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:0 6px 18px rgba(0,0,0,.14);font-size:.85rem;font-weight:700;color:var(--ink);
@@ -2264,7 +2265,7 @@ function renderCmp(){const C=CS(),card=$('#cmp-card');if(!card)return;if(C.lengt
     return `<div class="cmp-c" style="--pc:${l[2]}"><b>${esc(short(c.nom))}</b>${esc(l[0])}${p.s&&p.s.url?`<br><a href="${esc(p.s.url)}" target="_blank" rel="noopener">Source${p.s.date?' · '+esc(p.s.date.split('-').reverse().join('/')):''}</a>`:''}</div>`};
   let both=0,same=0,opp=0;const rows=[];
   D.Q.forEach((q,i)=>{const a=A.pos[i+1],b=B.pos[i+1];if(!a&&!b)return;
-    let tag='';if(a&&b){both++;const d=Math.abs(a.v-b.v);if(d<=1){same++;tag='<span class="cmp-tag">Proches</span>'}else if(d>=3){opp++;tag='<span class="cmp-tag">Opposés</span>'}}
+    let tag='';if(a&&b){both++;const d=Math.abs(a.v-b.v);if(d<=1){same++;tag='<span class="cmp-tag ok">Proches</span>'}else if(d>=3){opp++;tag='<span class="cmp-tag ko">Opposés</span>'}}
     const u=S.answers[i],me=typeof u==='number'?`Toi : ${esc(lab(u)[0])}`:'';
     rows.push([a&&b?0:1,`<div class="cmp-row"><div class="q">${esc(QT(q))}${tag}</div><div class="cmp-g">${cell(A,a)}${cell(B,b)}</div>${me?`<div class="cmp-me">${me}</div>`:''}</div>`])});
   rows.sort((x,y)=>x[0]-y[0]);
@@ -2918,7 +2919,7 @@ const PTR=(()=>{const el=$('#ptr'),T=74;let y0=null,armed=false,busy=false,hideT
   return {done}})();
 
 /* ---------- Version de l'application (native : lue dans l'app ; web : fixée à la construction) ---------- */
-const APPVER=/*APPVER*/{"version":"1.0","build":14};
+const APPVER=/*APPVER*/{"version":"1.0","build":15};
 function appVer(){const a=window.CAP_APP||APPVER;return `Version ${a.version} (${a.build})`}
 try{$('#app-ver').textContent=appVer()}catch(e){}
 if(window.CAP_PLATFORM==='web')try{$('#app-ver').insertAdjacentHTML('afterend','<p class="small"><a href="confidentialite.html">Confidentialité</a> · <a href="mentions-legales.html">Mentions légales</a></p>')}catch(e){}
